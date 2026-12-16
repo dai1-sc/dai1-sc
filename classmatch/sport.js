@@ -37,10 +37,11 @@ function leagueSVG(L, st) {
     return (o === "A") === (rec.a === c) ? ["○", "w"] : ["●", "l"];
   };
   let lines = "", marks = "";
-  for (let i = 0; i < n; i++) {
-    const p = V[i], q = V[(i + 1) % n];
-    const m = LEAGUE_MATCHES[L.id].find(m => (m.a === p.c && m.b === q.c) || (m.a === q.c && m.b === p.c));
-    const rec = m && getRec(m, DATA.results);
+  const byClass = {};
+  V.forEach(v => { byClass[v.c] = v; });
+  for (const m of LEAGUE_MATCHES[L.id]) {   // 線は「試合」ごとに引く（進行順で決めた対戦組のとおりになる）
+    const p = byClass[m.a], q = byClass[m.b];
+    const rec = getRec(m, DATA.results);
     const at = t => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
     lines += `<line class="edge${rec ? " played" : ""}" x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}"/>`;
     const mid = at(0.5);
