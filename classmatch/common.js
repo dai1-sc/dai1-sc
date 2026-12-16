@@ -209,31 +209,69 @@ if (typeof window !== "undefined") {
 }
 
 /* ---------- 試合の一覧（リーグ戦） ---------- */
-// 試合の一覧を作る。sched は進行順（[左, 右] の並び）。競技ごとに別の進行順を使える。
+// 試合の一覧を作る。sched は「対戦組」と「進行順」を一緒に書いた並び。競技ごとに別の設定を使える。
+//   書き方：[リーグid, 左の組, 右の組] を、実際に試合を行う順に並べる（リーグをまたいで自由に並べてよい）。
+//           例）[1, 1, 5], [2, 6, 9], [2, 9, 8], [1, 5, 4] … 1リーグ → 2リーグ → 2リーグ → 1リーグの順
+//   [左, 右] だけでも書ける（リーグは組から自動で判断する）。
+// 書き忘れた「図の隣どうしの対戦」は、自動で最後に追加する（警告を表示する）。
 function buildMatches(sched) {
-  const LM = {}, ALL = [];
-  sched = sched || [];
-  const order = (a, b) => {
-    const i = sched.findIndex(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
-    return i < 0 ? 999 : i;
-  };
-  LEAGUES.forEach(L => {
-    const n = L.classes.length, list = [];
-    for (let i = 0; i < n; i++) {
-      let a = L.classes[i], b = L.classes[(i + 1) % n];
-      if (sched.some(p => p[0] === b && p[1] === a)) [a, b] = [b, a]; // 左右の向きは SCHEDULE に合わせる
-      list.push({ id: `M${Math.min(a, b)}-${Math.max(a, b)}`, a, b, league: L.id, ord: order(a, b), kind: "league" });
+  const LM = {}, ALL = [], warn = [], seen = {}, list = {};
+  const hasSched = Array.isArray(sched) && sched.length > 0;
+  const idOf = (a, b) => `M${Math.min(a, b)}-${Math.max(a, b)}`;
+  LEAGUES.forEach(L => { list[L.id] = []; });
+
+  (hasSched ? sched : []).forEach((raw, i) => {
+    const e = Array.isArray(raw) ? raw : [];
+    const three = e.length === 3;
+    const a = three ? e[1] : e[0], b = three ? e[2] : e[1];
+    const lid = three ? e[0] : (leagueOf(a) || {}).id;
+    const L = LEAGUES.find(x => x.id === lid);
+    const at = `進行順の${i + 1}番目 [${e.join(", ")}]`;
+    if (!L) { warn.push(`${at}：リーグが見つかりません。書き方は [リーグ, 左の組, 右の組] です。`); return; }
+    if (a === b || !L.classes.includes(a) || !L.classes.includes(b)) {
+      warn.push(`${at}：${L.name}に入っていない組が含まれています。この試合は使いません。`); return;
     }
-    LM[L.id] = list.slice().sort((x, y) => x.ord - y.ord);
-    ALL.push(...list);
+    const id = idOf(a, b);
+    if (seen[id]) { warn.push(`${at}：${a}組と${b}組の対戦が重複しています。2回目は使いません。`); return; }
+    seen[id] = true;
+    list[L.id].push({ id, a, b, league: L.id, ord: i, kind: "league" });
+  });
+
+  // 書き忘れ：図の隣どうし（classes の並びで隣り合う組）の対戦が進行順にないときは、最後に足す
+  let extra = 0;
+  LEAGUES.forEach(L => {
+    const n = L.classes.length;
+    for (let i = 0; i < n; i++) {
+      const a = L.classes[i], b = L.classes[(i + 1) % n], id = idOf(a, b);
+      if (a === b || seen[id]) continue;
+      seen[id] = true;
+      list[L.id].push({ id, a, b, league: L.id, ord: 1000 + extra++, kind: "league" });
+      if (hasSched) warn.push(`${L.name}の${a}組−${b}組の対戦が進行順に書かれていないため、最後に追加しました。`);
+    }
+  });
+
+  LEAGUES.forEach(L => {
+    LM[L.id] = list[L.id].slice().sort((x, y) => x.ord - y.ord);
+    ALL.push(...list[L.id]);
   });
   ALL.sort((x, y) => x.ord - y.ord || x.league - y.league);
   ALL.forEach((m, i) => { m.no = i + 1; });
-  return { LM, ALL };
+  return { LM, ALL, warn };
 }
 const _bm = buildMatches(SP.schedule);
 const LEAGUE_MATCHES = _bm.LM;
 const ALL_LEAGUE_MATCHES = _bm.ALL;
+const SCHEDULE_WARNINGS = _bm.warn;
+
+// config.js の進行順に問題があるときは、画面の上に出す（本部・審判ページ）
+if (typeof document !== "undefined" && SCHEDULE_WARNINGS.length) {
+  const host = document.getElementById("banner");
+  if (host) {
+    const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    host.insertAdjacentHTML("afterend", '<div class="banner"><b>config.js の進行順（schedule）を確認してください。</b><br>' +
+      SCHEDULE_WARNINGS.map(esc).join("<br>") + "</div>");
+  }
+}
 
 /* ---------- 結果の扱い ---------- */
 /*
