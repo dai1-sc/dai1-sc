@@ -21,8 +21,8 @@ const CONFIG = {
       // startAngle は図の1番目のクラスを置く角度（-90＝真上、-135＝左上）。
       // ※決勝トーナメントの組み合わせは、リーグが2つあることを前提にしています。
       leagues: [
-        { id: 1, name: "1リーグ", classes: [1, 6, 7, 9, 2], startAngle: -90 },
-        { id: 2, name: "2リーグ", classes: [3, 4, 8, 5], startAngle: -135 },
+        { id: 1, name: "1リーグ", classes: [2, 6, 9, 1, 7], startAngle: -90 },
+        { id: 2, name: "2リーグ", classes: [5, 5, 8, 3], startAngle: -135 },
       ],
 
       // 対戦組と試合の進行順を、ここで一緒に決めます（仮の順です。実際の進行に合わせて書き換えてください）。
