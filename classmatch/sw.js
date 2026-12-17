@@ -1,8 +1,8 @@
 /* 通信がなくてもページを開けるようにするための仕組み（Service Worker）
    一度でも通信できる状態でページを開いた端末は、あとは通信なしでも開けます。
    通信できるときは必ず最新のファイルを取りに行き（ブラウザの古い控えは使わない）、できないときだけ端末に控えたものを使います。 */
-const VER = "dodge-v3";
-const FILES = ["./", "index.html", "referee.html", "hq.html", "soccer.html", "volleyball.html", "style.css", "config.js", "common.js", "referee.js", "hq.js", "sport.js"];
+const VER = "dodge-v4";
+const FILES = ["./", "index.html", "referee.html", "hq.html", "soccer.html", "volleyball-m.html", "volleyball-f.html", "style.css", "config.js", "common.js", "referee.js", "hq.js", "sport.js"];
 
 // 控えの名前は「?以降」を除いた形にそろえる（config.js?t=... が増え続けないように）
 const keyOf = url => { const u = new URL(url, location.href); return new Request(u.origin + u.pathname); };
