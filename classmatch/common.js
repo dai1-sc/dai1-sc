@@ -102,7 +102,7 @@ return {
         try {
           // text/plain で送る（Apps Script で CORS の事前確認が不要になる）
           const j = await this.fetchJSON(CONFIG.API_URL, { method: "POST", body: JSON.stringify(sport === "dodgeball" ? op : { ...op, sport }) });
-          if (!j.ok) console.warn("送信を受け付けられませんでした", j.error);
+          if (!j.ok) { console.warn("送信を受け付けられませんでした", j.error); this.rejected = (this.rejected || 0) + 1; this.lastError = j.error || ""; }
         } catch (e) { this.offline = true; return; }
         const q = LS.get(this.OUTBOX, []); q.shift(); LS.set(this.OUTBOX, q);
         this.offline = false;
@@ -142,8 +142,11 @@ function renderNet() {
   const el = document.getElementById("net");
   if (!el || API.local) return;
   const n = API.pending();
-  if (!API.offline && !n) { el.innerHTML = ""; return; }
-  el.innerHTML = '<div class="banner">' + (API.offline ? "通信できません。" : "") +
+  // サーバー（スプレッドシート側）が受け付けなかった保存があるとき（設定や Code.gs の食い違いなど）
+  const rej = API.rejected ? '<div class="banner"><b>スプレッドシートに保存できなかった操作が ' + API.rejected + ' 件あります。</b>' +
+    "結果が残っていない可能性があります。管理者に連絡してください" + (API.lastError ? "（" + String(API.lastError).replace(/[&<>]/g, "") + "）" : "") + "。</div>" : "";
+  if (!API.offline && !n) { el.innerHTML = rej; return; }
+  el.innerHTML = rej + '<div class="banner">' + (API.offline ? "通信できません。" : "") +
     (n ? `未送信の結果が ${n} 件あります（この端末には保存済みです。通信が戻ると自動で送信されます）。`
        : "この端末に残っている最後の内容を表示しています。") + "</div>";
 }
