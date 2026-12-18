@@ -85,7 +85,7 @@ function noticeHTML(st) {
   if (!draft[L.id]) draft[L.id] = st.tied.map(r => r.c);
   const items = draft[L.id].map((c, i) =>
     `<li>${nm(c)}<button type="button" data-act="up" data-l="${L.id}" data-i="${i}">▲</button><button type="button" data-act="down" data-l="${L.id}" data-i="${i}">▼</button></li>`).join("");
-  return `<div class="notice"><b>勝率も得失点差も同じクラスがあるため、順位が決まりません。</b>抽選・PK戦などで決めた順（上が上位）に並べて「この順位で確定」を押してください。
+  return `<div class="notice"><b>勝率も得失点差も同じクラスがあるため、順位が決まりません。</b>サドンデス・PK戦などで決めた順（上が上位）に並べて「この順位で確定」を押してください。
     <ol>${items}</ol><button type="button" class="ok" data-act="save" data-l="${L.id}">この順位で確定</button></div>`;
 }
 
