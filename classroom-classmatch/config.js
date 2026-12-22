@@ -25,15 +25,14 @@ const CONFIG = {
       id: "dodgeball", sport: "dodgeball", title: "ドッチボール", short: "ドッチボール",
 
       leagues: [
-        { id: 1, name: "1リーグ", classes: [2, 6, 9, 1, 7], startAngle: -90 },
-        { id: 2, name: "2リーグ", classes: [5, 4, 8, 3], startAngle: -135 },
+        { id: 1, name: "1リーグ", classes: [9, 2, 8], startAngle: -90 },
+        { id: 2, name: "2リーグ", classes: [7, 1, 4, 3], startAngle: -135 },
       ],
       schedule: [
-        [1, 7, 2], [1, 1, 9],
-        [2, 5, 4], [2, 3, 8],
-        [1, 2, 6], [1, 7, 1],
-        [2, 5, 3], [1, 6, 9],
-        [2, 4, 8],
+        [1, 9, 8], [2, 3, 4],
+        [1, 9, 2], [2, 7, 1],
+        [1, 8, 2], [2, 7, 3],
+        [2, 1, 4], 
       ],
       rank: "points",
       points: { win: 3, draw: 1, lose: 0 },
@@ -48,15 +47,14 @@ const CONFIG = {
       id: "soccer", sport: "soccer", title: "サッカー", short: "サッカー",
 
       leagues: [
-        { id: 1, name: "1リーグ", classes: [6, 8, 1, 2, 7], startAngle: -90 },
-        { id: 2, name: "2リーグ", classes: [9, 5, 3, 4], startAngle: -135 },
+        { id: 1, name: "1リーグ", classes: [1, 5, 4], startAngle: -90 },
+        { id: 2, name: "2リーグ", classes: [9, 3, 2, 6], startAngle: -135 },
       ],
-      schedule: [
-        [1, 7, 6], [1, 2, 1],
-        [2, 9, 5], [2, 4, 3],
-        [1, 6, 8], [1, 7, 2],
-        [2, 9, 4], [1, 8, 1],
-        [2, 5, 3],
+       schedule: [
+        [1, 1, 4], [2, 6, 2],
+        [1, 1, 5], [2, 9, 3],
+        [1, 4, 5], [2, 9, 6],
+        [2, 3, 2], 
       ],
       rank: "rate",
       tiebreak: { gf: false, head: false },
@@ -70,16 +68,15 @@ const CONFIG = {
     {
       id: "volleyball_m", sport: "volleyball_m", title: "バレーボール 男子", short: "バレー男子",
 
-      leagues: [
-        { id: 1, name: "1リーグ", classes: [1, 5, 4, 3, 2], startAngle: -90 },
-        { id: 2, name: "2リーグ", classes: [6, 9, 8, 7], startAngle: -135 },
+leagues: [
+        { id: 1, name: "1リーグ", classes: [1, 7, 2, 3], startAngle: -135 },
+        { id: 2, name: "2リーグ", classes: [8, 5, 6, 9], startAngle: -135 },
       ],
       schedule: [
-        [1, 1, 5], [2, 6, 9],
-        [1, 5, 4], [2, 9, 8],
-        [1, 4, 3], [2, 8, 7],
-        [1, 3, 2], [2, 7, 6],
-        [1, 2, 1],
+        [1, 1, 3], [1, 7, 2],
+        [2, 8, 5], [2, 9, 6],
+        [1, 1, 7], [1, 3, 2],
+        [2, 8, 9], [2, 5, 6],
       ],
       rank: "rate",
       tiebreak: { gf: false, head: false },
@@ -93,15 +90,15 @@ const CONFIG = {
       id: "volleyball_f", sport: "volleyball_f", title: "バレーボール 女子", short: "バレー女子",
 
       leagues: [
-        { id: 1, name: "1リーグ", classes: [1, 5, 4, 3, 2], startAngle: -90 },
-        { id: 2, name: "2リーグ", classes: [6, 9, 8, 7], startAngle: -135 },
+        { id: 1, name: "1リーグ", classes: [8, 1, 2, 4, 5], startAngle: -90 },
+        { id: 2, name: "2リーグ", classes: [6, 7, 9, 3], startAngle: -135 },
       ],
       schedule: [
-        [1, 1, 5], [2, 6, 9],
-        [1, 5, 4], [2, 9, 8],
-        [1, 4, 3], [2, 8, 7],
-        [1, 3, 2], [2, 7, 6],
-        [1, 2, 1],
+        [1, 8, 5], [1, 4, 2],
+        [2, 6, 7], [2, 3, 9],
+        [1, 8, 1], [1, 5, 4],
+        [2, 6, 3], [1, 1, 2],
+        [2, 7, 9],
       ],
       rank: "rate",
       tiebreak: { gf: false, head: false },
