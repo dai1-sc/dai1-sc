@@ -1,0 +1,106 @@
+/* クラスマッチ 大型表示（プロジェクター用）。1920×1080 を基準に、画面の大きさに合わせて拡大・縮小します。
+   フラットな配色（グラデーション・囲み枠なし） */
+:root {
+  --bg: #f6f4ee;
+  --ink: #1d2328;
+  --sub: #6b7176;
+  --line: #dcd8cc;
+  --tint: #ebe6d8;
+  --accent: #b5412a;
+  --soft: #f0d3c8;
+  --blue: #2f5d7c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.4;
+}
+body.idle { cursor: none; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: center center;
+}
+#bar { position: absolute; left: 0; top: 0; width: 100%; height: 10px; background: var(--tint); }
+#barfill { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* ----- 見出し ----- */
+.head { position: absolute; left: 0; top: 10px; width: 100%; height: 150px; padding: 18px 48px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.ttl small { display: block; font-size: 26px; color: var(--sub); letter-spacing: .08em; min-height: 36px; }
+.ttl h1 { margin: 0; font-size: 80px; line-height: 1.05; letter-spacing: .02em; }
+.side { text-align: right; padding-top: 4px; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 1000px; margin-left: auto; }
+.tab { padding: 6px 20px; border-radius: 999px; background: var(--tint); color: var(--sub); font-size: 26px; font-weight: 700; white-space: nowrap; }
+.tab.on { background: var(--ink); color: #fff; }
+.meta { margin-top: 16px; font-size: 28px; }
+.meta span { margin-left: 32px; }
+
+/* ----- 本体 ----- */
+.slide {
+  position: absolute; left: 40px; top: 172px; width: 1840px; height: 830px;
+  display: grid; grid-template-columns: repeat(var(--n, 2), 1fr) 480px; gap: 40px;
+  transition: opacity .3s;
+}
+.slide.fade { opacity: 0; }
+.msg { grid-column: 1 / -1; align-self: center; text-align: center; font-size: 46px; color: var(--sub); }
+
+.league h2 { display: inline; margin: 0; font-size: 44px; }
+.league .sub { margin-left: 16px; font-size: 24px; color: var(--sub); }
+.diagram { display: block; width: 440px; height: 400px; margin: 2px auto 8px; }
+.diagram text { font-family: inherit; }
+.diagram .edge { stroke: #c4bead; stroke-width: 3; stroke-dasharray: 7 7; }
+.diagram .edge.played { stroke: var(--ink); stroke-width: 4; stroke-dasharray: none; }
+.diagram .mk { font-size: 28px; font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+.diagram .mk.w { fill: var(--blue); }
+.diagram .mk.l { fill: var(--accent); }
+.diagram .mk.d { fill: var(--sub); }
+.diagram .sc { font-size: 22px; font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; fill: var(--ink); }
+.diagram .sc.none { fill: var(--sub); font-weight: 400; }
+.diagram .vc { fill: var(--tint); }
+.diagram .vc.fixed { fill: var(--accent); }
+.diagram .vc.range { fill: var(--soft); }
+.diagram .vc.wait { fill: var(--blue); }
+.diagram .vt { font-size: 24px; font-weight: 700; fill: var(--ink); }
+.diagram .vt.fixed, .diagram .vt.wait { fill: #fff; }
+.diagram .vt.range { fill: var(--accent); }
+
+table { width: 100%; border-collapse: collapse; font-size: 28px; font-variant-numeric: tabular-nums; }
+th { padding: 4px 8px; font-size: 20px; font-weight: 500; color: var(--sub); text-align: left; border-bottom: 3px solid var(--ink); white-space: nowrap; }
+td { padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+th.r, td.r { text-align: right; }
+td.rk { width: 64px; }
+td.rk small { font-size: 14px; color: var(--sub); margin-left: 2px; }
+td.cl { font-weight: 900; font-size: 34px; }
+td.df { font-weight: 700; }
+tr.fixed td { background: var(--soft); }
+tr.range td, tr.wait td { background: var(--tint); }
+.pill { display: inline-block; padding: 1px 14px; border-radius: 999px; font-size: 22px; font-weight: 700; white-space: nowrap; }
+.pill.fixed { background: var(--accent); color: #fff; }
+.pill.range { background: var(--soft); color: var(--accent); }
+.pill.wait { background: var(--blue); color: #fff; }
+
+/* ----- 決勝・3位決定戦 ----- */
+.ko h2 { margin: 0 0 4px; font-size: 44px; }
+.kc { margin-top: 10px; }
+.kc h3 { margin: 0; font-size: 34px; }
+.kc .src { margin-bottom: 4px; font-size: 22px; color: var(--sub); }
+.kr { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 42px; }
+.kr .n small { margin-left: 8px; font-size: 20px; color: var(--sub); }
+.kr .n.pend { font-size: 30px; color: var(--sub); }
+.kr .n.prov { color: var(--sub); }
+.kr.w { font-weight: 900; }
+.kr.w .sc2::after { content: "勝"; margin-left: 10px; padding: 0 8px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 22px; vertical-align: middle; }
+.kc .note { margin-top: 4px; font-size: 22px; color: var(--sub); }
+.kc .stale { margin-top: 4px; font-size: 22px; color: var(--accent); }
+.podium { margin-top: 18px; padding: 8px 24px; background: var(--ink); color: #fff; border-radius: 6px; }
+.podium div { display: flex; justify-content: space-between; align-items: baseline; padding: 1px 0; font-size: 30px; font-weight: 700; }
+.podium small { font-size: 22px; font-weight: 400; color: #aeb4b9; }
+
+/* ----- 下の帯 ----- */
+.foot { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; font-size: 24px; color: var(--sub); }
+.legend { display: flex; align-items: center; gap: 12px; }
+.legend .pill { font-size: 20px; }
+.legend span + .pill { margin-left: 20px; }
+#status b { color: var(--accent); }
+#status span { margin-left: 24px; }
